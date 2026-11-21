@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>พอร์ตโฟลิโอ | ละอองดาว มีหาพันธ์</title>
+<meta name="description" content="พอร์ตโฟลิโอนักพัฒนาเว็บ แสดงผลงานและข้อมูลติดต่อของละอองดาว มีหาพันธ์">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --cream: #fff7f3;
+    --surface: #ffffff;
+    --ink: #3a2438;
+    --muted: #7b6677;
+    --line: #f2e1e2;
+    --rose: #e0527a;
+    --amber: #f59e5b;
+    --blush: #ffe8ee;
+    --plum-1: #3a2438;
+    --plum-2: #5b2d4f;
+    --shadow: 0 2px 4px rgba(58,36,56,.04), 0 12px 32px rgba(58,36,56,.08);
+    --radius: 22px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Sarabun", "Prompt", system-ui, sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.75;
+    font-size: 1.05rem;
+    -webkit-font-smoothing: antialiased;
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    min-height: 100vh;
+  }
+  h1, h2, h3, .brand, .btn, .badge { font-family: "Prompt", "Sarabun", sans-serif; }
+  a { color: inherit; text-decoration: none; }
+
+  /* ================= แถบข้างซ้าย ================= */
+  .side {
+    position: sticky; top: 0; height: 100vh; overflow-y: auto;
+    padding: 44px 30px 32px;
+    color: #fff;
+    background:
+      radial-gradient(circle at 20% 0%, rgba(224,82,122,.35), transparent 55%),
+      linear-gradient(180deg, var(--plum-1), var(--plum-2));
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+  }
+  .side > * { flex-shrink: 0; }
+  .avatar {
+    width: 148px; height: 148px; border-radius: 50%;
+    display: grid; place-items: center;
+    font: 700 3.6rem "Prompt", sans-serif; color: #fff;
+    background: linear-gradient(135deg, var(--rose), var(--amber));
+    border: 5px solid rgba(255,255,255,.22);
+    box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    overflow: hidden;
+  }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+  .side h1 { font-size: 1.45rem; line-height: 1.35; margin-top: 20px; font-weight: 600; }
+  .nm { display: inline-block; white-space: nowrap; }
+  .side .role { color: rgba(255,255,255,.72); font-size: .98rem; margin-top: 4px; }
+
+  .side nav { width: 100%; margin: 28px 0 24px; display: grid; gap: 6px; }
+  .side nav a {
+    padding: 10px 16px; border-radius: 14px; text-align: left;
+    color: rgba(255,255,255,.78); font-size: .98rem; transition: .2s;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .side nav a span { font: 600 .78rem "Prompt", sans-serif; color: var(--amber); width: 22px; }
+  .side nav a:hover, .side nav a.active { background: rgba(255,255,255,.12); color: #fff; }
+
+  .side .contact { width: 100%; margin-top: auto; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.15); display: grid; gap: 12px; text-align: left; font-size: .93rem; }
+  .side .contact a, .side .contact div { display: flex; gap: 12px; align-items: flex-start; color: rgba(255,255,255,.88); word-break: break-all; }
+  .side .contact a:hover { color: var(--amber); }
+  .side .contact i { font-style: normal; flex: none; }
+
+  /* ================= เนื้อหาด้านขวา ================= */
+  main { padding: 64px clamp(24px, 5vw, 72px) 40px; max-width: 980px; width: 100%; }
+  section { padding: 36px 0; scroll-margin-top: 12px; }
+
+  .intro { padding-top: 0; }
+  .badge {
+    display: inline-block; padding: 6px 16px; border-radius: 999px; font-size: .85rem; font-weight: 500;
+    background: var(--blush); color: var(--rose);
+  }
+  .intro h2 { font-size: clamp(2.1rem, 4.6vw, 3.3rem); line-height: 1.2; margin: 18px 0 14px; font-weight: 700; letter-spacing: -.01em; }
+  .intro h2 em { font-style: normal; background: linear-gradient(90deg, var(--rose), var(--amber)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .intro p.lead { color: var(--muted); max-width: 54ch; font-size: 1.12rem; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: 999px;
+    font-weight: 500; font-size: .98rem; transition: transform .15s, box-shadow .15s; border: 1.5px solid transparent;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.primary { background: linear-gradient(90deg, var(--rose), #ee7a6a); color: #fff; box-shadow: 0 10px 22px rgba(224,82,122,.3); }
+  .btn.ghost { background: var(--surface); border-color: var(--line); color: var(--ink); }
+
+  .sec-title { display: flex; align-items: baseline; gap: 14px; margin-bottom: 22px; }
+  .sec-title .num { font: 700 .95rem "Prompt", sans-serif; color: var(--rose); }
+  .sec-title h2 { font-size: 1.7rem; font-weight: 600; }
+  .sec-title::after { content: ""; flex: 1; height: 2px; background: linear-gradient(90deg, var(--line), transparent); align-self: center; }
+
+  .about p { color: var(--muted); max-width: 66ch; }
+  .pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .pill { padding: 7px 18px; border-radius: 999px; background: var(--surface); border: 1.5px solid var(--line); font-size: .95rem; }
+  .pill.hot { background: var(--blush); border-color: transparent; color: var(--rose); font-weight: 600; }
+
+  .skill-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; }
+  .group { background: var(--surface); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); border-top: 5px solid var(--rose); }
+  .group:nth-child(2) { border-top-color: var(--amber); }
+  .group:nth-child(3) { border-top-color: #3a8f8a; }
+  .group h3 { font-size: 1.08rem; font-weight: 600; margin-bottom: 4px; }
+  .group p { color: var(--muted); font-size: .94rem; margin-bottom: 14px; }
+
+  .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+  .project {
+    background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow);
+    overflow: hidden; display: flex; flex-direction: column; transition: transform .2s;
+  }
+  .project:hover { transform: translateY(-5px); }
+  .project .band { height: 92px; display: flex; align-items: flex-end; justify-content: space-between; padding: 14px 20px; color: #fff; }
+  .project .band .no { font: 700 2rem/1 "Prompt", sans-serif; opacity: .9; }
+  .project .band .type { font: 500 .8rem "Prompt", sans-serif; background: rgba(255,255,255,.22); padding: 4px 14px; border-radius: 999px; }
+  .project .body { padding: 20px 22px 24px; display: flex; flex-direction: column; flex: 1; }
+  .project h3 { font-size: 1.12rem; font-weight: 600; line-height: 1.4; margin-bottom: 8px; }
+  .project p { color: var(--muted); font-size: .96rem; flex: 1; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .tags span { font-size: .8rem; padding: 3px 12px; border-radius: 999px; background: var(--cream); color: var(--muted); border: 1px solid var(--line); }
+  .project .more { margin-top: 16px; font: 500 .94rem "Prompt", sans-serif; color: var(--rose); }
+  .project .more:hover { text-decoration: underline; }
+
+  .cta-card {
+    border-radius: 28px; padding: 40px clamp(24px, 4vw, 48px); color: #fff; text-align: center;
+    background: linear-gradient(135deg, var(--plum-2), var(--rose));
+    box-shadow: 0 18px 40px rgba(224,82,122,.28);
+  }
+  .cta-card h2 { font-size: 1.8rem; font-weight: 600; }
+  .cta-card p { color: rgba(255,255,255,.85); margin: 8px auto 24px; max-width: 46ch; }
+  .cta-card .row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+  .cta-card .btn { background: #fff; color: var(--plum-2); font-weight: 600; }
+  .cta-card .btn.line { background: transparent; color: #fff; border-color: rgba(255,255,255,.6); }
+
+  .tiny { text-align: center; color: var(--muted); font-size: .85rem; padding: 34px 0 6px; }
+
+  /* จอคอมที่เตี้ย (เช่นโน้ตบุ๊ก): ย่อโปรไฟล์ให้พอดีหน้าจอ */
+  @media (min-width: 921px) and (max-height: 780px) {
+    .side { padding: 26px 24px 20px; }
+    .avatar { width: 96px; height: 96px; font-size: 2.4rem; border-width: 4px; }
+    .side h1 { font-size: 1.2rem; margin-top: 12px; }
+    .side nav { margin: 14px 0 12px; gap: 2px; }
+    .side nav a { padding: 7px 14px; }
+    .side .contact { padding-top: 14px; gap: 8px; font-size: .88rem; }
+  }
+
+  /* ================= มือถือ/แท็บเล็ต ================= */
+  @media (max-width: 920px) {
+    body { grid-template-columns: 1fr; }
+    .side { position: static; height: auto; padding: 36px 22px 26px; }
+    .avatar { width: 120px; height: 120px; font-size: 3rem; }
+    .side nav { display: flex; flex-wrap: wrap; justify-content: center; margin: 22px 0 18px; }
+    .side nav a { padding: 8px 14px; }
+    .side nav a span { display: none; }
+    .side .contact { margin-top: 0; max-width: 360px; }
+    main { padding-top: 40px; }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- ================= แถบข้างซ้าย: โปรไฟล์ + เมนู + ติดต่อ ================= -->
+<aside class="side">
+  <!-- ถ้ามีรูปโปรไฟล์: วางไฟล์ชื่อ profile.jpg ไว้โฟลเดอร์เดียวกับ index.html เว็บจะใช้รูปนี้ให้อัตโนมัติ -->
+  <div class="avatar" id="avatar">ล</div>
+  <h1 id="name">ชื่อ นามสกุล</h1>
+  <div class="role" id="role">Web Developer / นักศึกษา</div>
+
+  <nav id="menu">
+    <a href="#top" class="active"><span>01</span>หน้าแรก</a>
+    <a href="#about"><span>02</span>เกี่ยวกับฉัน</a>
+    <a href="#skills"><span>03</span>ทักษะ</a>
+    <a href="#projects"><span>04</span>ผลงาน</a>
+    <a href="#contact"><span>05</span>ติดต่อ</a>
+  </nav>
+
+  <div class="contact">
+    <a id="c-email" href="mailto:"><i>✉️</i><span id="c-email-t"></span></a>
+    <a id="c-phone" href="tel:"><i>📞</i><span id="c-phone-t"></span></a>
+    <div><i>📍</i><span id="c-loc"></span></div>
+  </div>
+</aside>
+
+<!-- ================= เนื้อหาด้านขวา ================= -->
+<main>
+
+  <!-- หน้าแรก -->
+  <section class="intro" id="top">
+    <span class="badge">Portfolio · 2026</span>
+    <h2>สวัสดีค่ะ 🌸<br>ฉัน<em id="first-name">ชื่อ</em></h2>
+    <p class="lead" id="hero-lead">
+      นักพัฒนาเว็บที่สนใจการสร้างเว็บแอปพลิเคชันและระบบสารสนเทศ
+      ตั้งแต่ออกแบบระบบ ฐานข้อมูล ไปจนถึงหน้าเว็บที่ใช้งานง่าย
+      ยินดีต้อนรับสู่พอร์ตโฟลิโอของฉันค่ะ
+    </p>
+    <div class="cta">
+      <a class="btn primary" href="#projects">ดูผลงานของฉัน →</a>
+      <a class="btn ghost" href="#contact">ติดต่อฉัน</a>
+    </div>
+  </section>
+
+  <!-- เกี่ยวกับฉัน -->
+  <section id="about" class="about">
+    <div class="sec-title"><span class="num">02</span><h2>เกี่ยวกับฉัน</h2></div>
+    <p>
+      ฉันชอบเปลี่ยนปัญหาในชีวิตจริงให้เป็นระบบที่ใช้งานได้ ผ่านการวิเคราะห์และออกแบบระบบ
+      พัฒนาเว็บแอปพลิเคชัน และเรียนรู้เทคโนโลยีใหม่ๆ อย่างต่อเนื่อง
+      <!-- ✏️ แก้ข้อความแนะนำตัวตรงนี้ให้เป็นของคุณเอง -->
+    </p>
+    <div class="pills">
+      <span class="pill hot">Web Developer</span>
+      <span class="pill">System Analyst</span>
+      <span class="pill">Database Design</span>
+      <span class="pill">Fast Learner</span>
+      <span class="pill">ทำงานเป็นทีม</span>
+    </div>
+  </section>
+
+  <!-- ทักษะ -->
+  <section id="skills">
+    <div class="sec-title"><span class="num">03</span><h2>ทักษะ</h2></div>
+    <div class="skill-groups" id="skillList"></div>
+  </section>
+
+  <!-- ผลงาน -->
+  <section id="projects">
+    <div class="sec-title"><span class="num">04</span><h2>ผลงานและโปรเจกต์</h2></div>
+    <div class="projects" id="projectList"></div>
+  </section>
+
+  <!-- ติดต่อ -->
+  <section id="contact">
+    <div class="cta-card">
+      <h2>มาพูดคุยกันนะคะ 💌</h2>
+      <p>สนใจผลงาน อยากร่วมงาน หรืออยากแลกเปลี่ยนความคิดเห็น ติดต่อได้ตามช่องทางด้านล่างเลยค่ะ</p>
+      <div class="row">
+        <a class="btn" id="cta-email" href="mailto:">✉️ ส่งอีเมล</a>
+        <a class="btn line" id="cta-phone" href="tel:">📞 โทรหาฉัน</a>
+      </div>
+    </div>
+    <p class="tiny" id="tiny"></p>
+  </section>
+
+</main>
+
+<script>
+/* =====================================================
+   ✏️ แก้ข้อมูลของคุณตรงนี้ (ไม่ต้องแก้ HTML ด้านบน)
+   ===================================================== */
+const CONFIG = {
+  name: "นางสาวละอองดาว มีหาพันธ์",
+  role: "Web Developer / นักศึกษา",
+  email: "68040233108@udru.ac.th",
+  phone: "093-397-5535",
+  location: "ประเทศไทย"
+};
+
+/* ทักษะ: แบ่งเป็นกลุ่ม (เพิ่ม/ลบ/แก้ได้) */
+const SKILLS = [
+  {
+    title: "Front-end",
+    desc: "สร้างหน้าเว็บที่สวยและใช้งานง่ายบนทุกหน้าจอ",
+    items: ["HTML", "CSS", "JavaScript", "Bootstrap 5", "Responsive Design"]
+  },
+  {
+    title: "Back-end & Database",
+    desc: "พัฒนาระบบหลังบ้านและออกแบบฐานข้อมูล",
+    items: ["PHP", "MySQL", "SQL", "phpMyAdmin", "ER Diagram"]
+  },
+  {
+    title: "เครื่องมือและการออกแบบระบบ",
+    desc: "วิเคราะห์ระบบและทำงานร่วมกับทีม",
+    items: ["Git & GitHub", "VS Code", "DFD", "Figma", "draw.io"]
+  }
+];
+
+/* ผลงาน: เพิ่ม/ลบ/แก้ได้
+   - link: ลิงก์ผลงาน (เว้นว่าง "" = ไม่แสดงปุ่ม "ดูผลงาน")
+   - color: สีแถบหัวการ์ด */
+const PROJECTS = [
+  {
+    title: "ระบบจองคิวออนไลน์สำหรับร้านบริการ",
+    type: "Web App",
+    desc: "เว็บแอปให้ลูกค้าเลือกบริการ วันและเวลาที่ว่างเพื่อจองคิวเอง พร้อมหน้าผู้ดูแลสำหรับยืนยันหรือยกเลิกคิว",
+    tags: ["PHP", "MySQL", "Bootstrap 5"],
+    color: "linear-gradient(135deg,#e0527a,#f59e5b)",
+    link: ""
+  },
+  {
+    title: "ระบบจัดการสต็อกสินค้า",
+    type: "ระบบจัดการ",
+    desc: "ระบบบันทึกรับเข้า-เบิกออกสินค้า แจ้งเตือนเมื่อสินค้าใกล้หมด และสรุปรายงานสต็อกคงเหลือ",
+    tags: ["PHP", "MySQL", "Chart.js"],
+    color: "linear-gradient(135deg,#7b4fa3,#e0527a)",
+    link: ""
+  },
+  {
+    title: "Weather Dashboard",
+    type: "Dashboard",
+    desc: "แดชบอร์ดแสดงสภาพอากาศปัจจุบันและพยากรณ์ล่วงหน้า ค้นหาตามชื่อจังหวัดหรือเมืองได้",
+    tags: ["HTML", "CSS", "JavaScript", "REST API"],
+    color: "linear-gradient(135deg,#f59e5b,#e86c5a)",
+    link: ""
+  },
+  {
+    title: "Task Manager — จัดการงานประจำวัน",
+    type: "Web App",
+    desc: "เว็บแอปจดและจัดหมวดหมู่งานที่ต้องทำ ติ๊กเมื่อเสร็จ กรองตามสถานะ และบันทึกข้อมูลไว้ในเบราว์เซอร์",
+    tags: ["JavaScript", "LocalStorage", "Responsive"],
+    color: "linear-gradient(135deg,#3a8f8a,#7bc4a3)",
+    link: ""
+  },
+  {
+    title: "ทำนายผลการเรียนด้วย Machine Learning",
+    type: "AI / ML",
+    desc: "สร้างโมเดลทำนายผลการเรียนจากพฤติกรรมการเรียน เปรียบเทียบความแม่นยำของ Decision Tree, Naive Bayes และ K-NN",
+    tags: ["Python", "scikit-learn", "Pandas"],
+    color: "linear-gradient(135deg,#5b2d4f,#e0527a)",
+    link: ""
+  },
+  {
+    title: "Landing Page ร้านกาแฟ",
+    type: "UI Design",
+    desc: "หน้าเว็บแนะนำร้านกาแฟ แสดงเมนู โปรโมชัน และแผนที่ร้าน ออกแบบให้ดูดีทั้งบนมือถือและคอมพิวเตอร์",
+    tags: ["HTML", "CSS", "Responsive"],
+    color: "linear-gradient(135deg,#e0527a,#7b4fa3)",
+    link: ""
+  }
+];
+
+/* ---------- ใส่ข้อมูลลงหน้าเว็บ ---------- */
+(function () {
+  const $ = id => document.getElementById(id);
+  const full = CONFIG.name.trim();
+  const bare = full.replace(/^(นางสาว|น\.ส\.|นาย|นาง)\s*/, "");   // ตัดคำนำหน้า
+  const first = bare.split(/\s+/)[0] || bare;
+
+  document.title = "พอร์ตโฟลิโอ | " + bare;
+  /* แยกชื่อ/นามสกุลเป็นก้อนๆ เพื่อให้ตัดบรรทัดตรงช่องว่าง ไม่ตัดกลางคำ */
+  $("name").textContent = "";
+  full.split(/\s+/).forEach((part, i) => {
+    if (i) $("name").appendChild(document.createTextNode(" "));
+    const sp = document.createElement("span");
+    sp.className = "nm"; sp.textContent = part;
+    $("name").appendChild(sp);
+  });
+  $("role").textContent = CONFIG.role;
+  $("first-name").textContent = first;
+  $("avatar").textContent = bare[0] || "?";
+
+  $("c-email").href = "mailto:" + CONFIG.email;
+  $("c-email-t").textContent = CONFIG.email;
+  $("cta-email").href = "mailto:" + CONFIG.email;
+  const tel = CONFIG.phone.replace(/[^\d+]/g, "");
+  $("c-phone").href = "tel:" + tel;
+  $("c-phone-t").textContent = CONFIG.phone;
+  $("cta-phone").href = "tel:" + tel;
+  $("c-loc").textContent = CONFIG.location;
+  $("tiny").textContent = "© " + new Date().getFullYear() + " " + bare;
+
+  /* รูปโปรไฟล์: ถ้ามีไฟล์ profile.jpg จะใช้รูปนี้แทนตัวอักษร */
+  const img = new Image();
+  img.onload = () => { $("avatar").textContent = ""; $("avatar").appendChild(img); };
+  img.alt = bare;
+  img.src = "profile.jpg";
+})();
+
+/* ---------- สร้างกลุ่มทักษะ ---------- */
+(function () {
+  const box = document.getElementById("skillList");
+  SKILLS.forEach(g => {
+    const wrap = document.createElement("div"); wrap.className = "group";
+    const h = document.createElement("h3"); h.textContent = g.title;
+    const p = document.createElement("p"); p.textContent = g.desc;
+    const pills = document.createElement("div"); pills.className = "pills"; pills.style.marginTop = "0";
+    g.items.forEach(t => { const s = document.createElement("span"); s.className = "pill"; s.textContent = t; pills.appendChild(s); });
+    wrap.append(h, p, pills);
+    box.appendChild(wrap);
+  });
+})();
+
+/* ---------- สร้างการ์ดผลงาน ---------- */
+(function () {
+  const box = document.getElementById("projectList");
+  PROJECTS.forEach((p, i) => {
+    const card = document.createElement("article"); card.className = "project";
+
+    const band = document.createElement("div"); band.className = "band"; band.style.background = p.color;
+    const no = document.createElement("span"); no.className = "no"; no.textContent = String(i + 1).padStart(2, "0");
+    const type = document.createElement("span"); type.className = "type"; type.textContent = p.type;
+    band.append(no, type);
+
+    const body = document.createElement("div"); body.className = "body";
+    const h = document.createElement("h3"); h.textContent = p.title;
+    const d = document.createElement("p"); d.textContent = p.desc;
+    const tags = document.createElement("div"); tags.className = "tags";
+    p.tags.forEach(t => { const s = document.createElement("span"); s.textContent = t; tags.appendChild(s); });
+    body.append(h, d, tags);
+
+    if (p.link) {
+      const a = document.createElement("a");
+      a.className = "more"; a.href = p.link; a.target = "_blank"; a.rel = "noopener";
+      a.textContent = "ดูผลงาน →";
+      body.appendChild(a);
+    }
+    card.append(band, body);
+    box.appendChild(card);
+  });
+})();
+
+/* ---------- ไฮไลต์เมนูตามส่วนที่กำลังดู ---------- */
+(function () {
+  const links = [...document.querySelectorAll("#menu a")];
+  const map = new Map(links.map(a => [a.getAttribute("href").slice(1), a]));
+  if (!("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(a => a.classList.remove("active"));
+        const a = map.get(e.target.id);
+        if (a) a.classList.add("active");
+      }
+    });
+  }, { rootMargin: "-40% 0px -55% 0px" });
+  map.forEach((_, id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+})();
+</script>
+</body>
+</html>
